@@ -1,31 +1,29 @@
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
 import dotenv from "dotenv";
-dotenv.config();const express = require('express');
+import productRoutes from "./routes/productRoutes.js";
 
-const mongoose = require('mongoose');
-const cors = require('cors');
+app.use("/api/products", productRoutes);
+dotenv.config();
 
 const app = express();
+
+// middleware
 app.use(cors());
 app.use(express.json());
 
+// connect MongoDB
 mongoose.connect(process.env.MONGODB_URL)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.log(err));
 
-const Product = mongoose.model('Product', {
-  name: String,
-  price: Number,
-  image: String
+// test route
+app.get("/", (req, res) => {
+  res.send("Backend is running");
 });
 
-// Routes
-app.get('/products', async (req, res) => {
-  const products = await Product.find();
-  res.json(products);
+// start server
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`);
 });
-
-app.post('/products', async (req, res) => {
-  const product = new Product(req.body);
-  await product.save();
-  res.json(product);
-});
-
-app.listen(5000, () => console.log('Backend running on port 5000'));

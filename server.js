@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect('mongodb://127.0.0.1:27017/shoestore');
+mongoose.connect('mongodb+srv://johneljo29:zxc951753456852@cluster0.et4gfw1.mongodb.net/?appName=Cluster0');
 
 const Product = mongoose.model('Product', {
   name: String,

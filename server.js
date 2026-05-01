@@ -1,4 +1,6 @@
-const express = require('express');
+import dotenv from "dotenv";
+dotenv.config();const express = require('express');
+
 const mongoose = require('mongoose');
 const cors = require('cors');
 
@@ -6,7 +8,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect('mongodb+srv://johneljo29:zxc951753456852@cluster0.et4gfw1.mongodb.net/?appName=Cluster0');
+mongoose.connect(process.env.MONGODB_URL)
 
 const Product = mongoose.model('Product', {
   name: String,
